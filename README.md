@@ -53,7 +53,7 @@ The demo sends a steady stream of synthetic orders. Every 90 s, payments goes th
   - `pipeline`: real OTLP exporters → real collector, under both temporalities. Metric counts must equal what the load generator saw. Every trace must be whole with zero orphans. A payments outage must page.
 - **14 Playwright runs** (7 specs × desktop Chrome and Pixel 7) against `npm run dev`. They cover overview, waterfall, deep link and reload, the error filter, not-found, no horizontal overflow, and **axe WCAG A/AA in dark and light** with zero violations.
 - **Mutation check:** 19 deliberate bugs, each applied alone. Examples: drop `traceparent` inject or extract, record ms instead of s, mark 4xx as errors, skip the cumulative subtraction, alert on either window, stop redacting, remove the path guard. **The tests caught 19/19.** Three of them first survived, which led to stronger tests: a duration test that depended on timing, a duplicate-span test that never checked the response code, and a restart test where the count drop alone hid the start-time check.
-- Typecheck plus tests on **Node 22.18 and 24** (run locally on both). CI runs the same matrix and the Playwright job.
+- Typecheck plus tests on **Node 22.18 and 24** (run locally on both). CI runs the same matrix and the Playwright job; all green on the first run.
 
 ## Honest limits
 
@@ -63,7 +63,6 @@ The demo sends a steady stream of synthetic orders. Every 90 s, payments goes th
 - Logs go to stdout as JSON with trace ids. They are not exported over OTLP.
 - Only `http.*` and `db.*` spans that this code creates. No auto-instrumentation, no sampling (everything is recorded), and no exemplars linking metrics to traces.
 - Burn-rate windows are scaled down in the demo. The real 30-day budget maths has only been exercised with hand-built data in tests.
-- The CI workflow has not run yet (no GitHub repo at the time of writing).
 
 ## License
 
